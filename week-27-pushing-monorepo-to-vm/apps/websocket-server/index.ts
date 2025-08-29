@@ -1,6 +1,7 @@
+import {prisma} from "db/client"
 
 Bun.serve({
-    port:8000,
+    port:3002,
   fetch(req, server) {
     if(server.upgrade(req)){
         return
@@ -10,7 +11,13 @@ Bun.serve({
     })
   }, 
   websocket: {
-    message(ws, message) {
+    async message(ws, message) {
+      if(message=='createUser'){
+        await prisma.user.create({
+          username:Math.random().toString(),
+          password:Math.random().toString()
+        })
+      }
         console.log('Message received : ',message);        
         ws.send("Sending back "+message)
     }, // a message is received

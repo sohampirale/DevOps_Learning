@@ -10,6 +10,9 @@
   "peerDependencies": {
     "typescript": "^5"
   },
+  "scripts": {
+    "dev":"bun run index.ts"
+  },
   "dependencies": {
     "db": "*",
     "express": "^5.1.0"
